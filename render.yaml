@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: neon-strike-3d
+    buildCommand: ""
+    staticPublishPath: .
