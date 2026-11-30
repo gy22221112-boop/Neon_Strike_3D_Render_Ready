@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>NEON STRIKE 3D — V4</title>
+<title>NEON STRIKE 3D — V6 HD TACTICAL</title>
 <style>
 :root{--cyan:#6deaff;--blue:#167bff;--panel:#071321eF;--line:#5bdcff66}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;color:#fff;font-family:Inter,Arial,sans-serif}
@@ -31,23 +31,95 @@ h1{font-size:clamp(28px,6vw,42px);letter-spacing:2px;margin:0;color:#9befff}h2{f
 #stick{width:112px;height:112px;border-radius:50%;background:#102e5066;border:1px solid #78dfff66;position:relative;touch-action:none}#nub{position:absolute;width:44px;height:44px;border-radius:50%;background:#55cfff99;left:33px;top:33px}
 .touch{min-width:58px;height:58px;border-radius:50%;background:#102e50cc;border:1px solid #78dfff99;display:grid;place-items:center;font-size:11px;font-weight:900;touch-action:none;user-select:none}
 @media(pointer:coarse){#mobile{display:flex}#bottom{bottom:145px}#hint{top:72px;font-size:10px}#top{font-size:11px}.pill{padding:7px}}
+
+/* V6 HD TACTICAL MENU */
+:root{--cyan:#9af3ff;--blue:#278dff;--panel:#07111eeF;--line:#72dfff55;--lime:#c7ff70}
+#overlay{align-items:center;justify-content:center;padding:clamp(10px,2.4vw,30px);overflow:auto;
+ background:
+ radial-gradient(ellipse at 18% 22%,rgba(0,177,255,.22),transparent 38%),
+ radial-gradient(ellipse at 86% 78%,rgba(255,132,48,.15),transparent 35%),
+ linear-gradient(120deg,rgba(2,8,16,.91),rgba(4,14,26,.84)),
+ repeating-linear-gradient(0deg,transparent 0 39px,rgba(107,220,255,.045) 40px),
+ repeating-linear-gradient(90deg,transparent 0 39px,rgba(107,220,255,.045) 40px);
+}
+#overlay:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+ background:linear-gradient(115deg,transparent 0 46%,rgba(106,223,255,.24) 46.2%,transparent 46.6% 100%),
+ repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.06) 19px,transparent 20px 38px)}
+#mainPanel{position:relative;width:min(1120px,96vw);max-height:94vh;overflow:auto;padding:0;border:1px solid #78dfff66;border-radius:22px;
+ background:linear-gradient(135deg,rgba(8,22,37,.97),rgba(3,10,19,.97));box-shadow:0 28px 100px #000b,0 0 55px #00aaff20}
+#mainPanel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#56e7ff,#247dff,#b9ff76,#ffad58)}
+.menuHeader{display:flex;justify-content:space-between;align-items:center;padding:17px 24px;border-bottom:1px solid #7ddfff24;background:#071321aa}
+.brandMark{display:flex;align-items:center;gap:12px;font-weight:1000;letter-spacing:2px;color:#e8faff}
+.brandIcon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #6deaff99;border-radius:10px;color:#8ff4ff;font-size:21px;background:linear-gradient(145deg,#164d69,#091728);box-shadow:inset 0 0 18px #00bfff33}
+.menuStatus{font-size:10px;letter-spacing:1.6px;color:#b8d5e7;font-weight:900}.menuStatus b{color:#c7ff70}
+.menuLayout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:0}
+.menuHero{min-height:570px;padding:clamp(25px,4vw,52px);position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+ background:radial-gradient(ellipse at 52% 42%,#1d577066,transparent 42%),linear-gradient(150deg,#102c43aa,#08121e 72%)}
+.menuHero:before{content:"";position:absolute;width:380px;height:380px;right:-60px;top:45px;border:1px solid #7deaff25;border-radius:50%;box-shadow:0 0 0 30px #7deaff08,0 0 0 70px #7deaff05}
+.menuHero:after{content:"NS";position:absolute;right:9%;top:17%;font-size:clamp(120px,20vw,245px);font-weight:1000;letter-spacing:-18px;color:#a6f2ff0b;text-shadow:0 0 50px #00bfff14}
+.heroEyebrow{position:relative;z-index:1;color:#9beeff;font-size:11px;letter-spacing:3px;font-weight:1000}
+.heroTitle{position:relative;z-index:1;font-size:clamp(38px,6vw,68px);line-height:.92;letter-spacing:-2px;font-weight:1000;color:#f1fbff;margin:17px 0 12px;text-shadow:0 8px 35px #00aaff25}
+.heroTitle span{color:#70eaff}
+.heroCopy{position:relative;z-index:1;max-width:440px;color:#a9c1d4;font-size:14px;line-height:1.65}
+.heroStats{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+.heroStat{padding:10px 13px;border:1px solid #6adfff38;background:#061523b8;border-radius:10px;min-width:105px}
+.heroStat strong{display:block;color:#e8fbff;font-size:17px}.heroStat small{font-size:9px;color:#80a8bf;letter-spacing:1.3px;font-weight:900}
+.menuControls{padding:25px;display:flex;flex-direction:column;gap:14px}
+.menuSection{border:1px solid #6edfff2c;border-radius:14px;padding:15px;background:linear-gradient(145deg,#0d2132bb,#081522bb)}
+.menuSection h2{margin:0 0 11px;font-size:11px;letter-spacing:2px;color:#8fdff4}
+.menuActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.menuActions button{min-height:48px;letter-spacing:.6px;font-size:12px}
+#play{grid-column:1/-1;min-height:58px;font-size:15px;color:#03111c;border:0;background:linear-gradient(100deg,#a8f5ff,#56cfff 55%,#86e4ff);box-shadow:0 8px 28px #00aaff30}
+#onlineBtn{background:linear-gradient(110deg,#124d70,#164b9c);border-color:#64cfff77}
+#mainPanel .row{margin:8px 0}
+#mainPanel input{background:#050f1b;border-color:#4b88a566}
+#mainPanel .pill{background:#081a2b;border-color:#6adfff38}
+#mainPanel .mapBtn{min-height:42px}
+#mainPanel .mapBtn:focus,#mainPanel .mapBtn:hover{border-color:#9df4ff;background:linear-gradient(110deg,#155574,#174e88)}
+.menuFooter{padding:13px 22px;border-top:1px solid #7ddfff20;color:#6e91a9;font-size:10px;letter-spacing:.7px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#shop{width:min(760px,94vw);background:linear-gradient(145deg,#0a1c2b,#050d18);border:1px solid #65dfff66;border-radius:18px}
+#shop h1{font-size:clamp(24px,5vw,36px)}
+.weaponCard{border-color:#64dfff3d;background:linear-gradient(145deg,#10263a,#091522);transition:transform .18s,border-color .18s}
+.weaponCard:hover{transform:translateY(-2px);border-color:#8deeff}
+@media(max-width:760px){
+ #mainPanel{width:min(560px,96vw)}
+ .menuLayout{grid-template-columns:1fr}
+ .menuHero{min-height:245px;padding:24px}
+ .menuHero:before{width:220px;height:220px;right:-40px;top:-35px}
+ .heroTitle{font-size:42px;margin:10px 0}
+ .heroCopy{font-size:12px}
+ .heroStats{margin-top:14px}
+ .heroStat{min-width:80px;padding:7px 9px}
+ .menuControls{padding:14px}
+ .menuHeader{padding:13px 16px}
+ .menuFooter{padding:11px 15px}
+}
+
 </style></head>
 <body>
 <div id="hud">
- <div id="top"><div class="pill">NEON STRIKE <span style="color:#67e5ff">3D / V5</span></div><div class="pill">СЧЁТ <span id="score">0</span> · УБИЙСТВА <span id="kills">0</span></div><div class="pill">ПАТРОНЫ <span id="ammo">30</span>/<span id="mag">30</span></div><div class="pill">ОНЛАЙН <span id="online">1</span></div></div>
+ <div id="top"><div class="pill">NEON STRIKE <span style="color:#67e5ff">3D / V6</span></div><div class="pill">СЧЁТ <span id="score">0</span> · УБИЙСТВА <span id="kills">0</span></div><div class="pill">ПАТРОНЫ <span id="ammo">30</span>/<span id="mag">30</span></div><div class="pill">ОНЛАЙН <span id="online">1</span></div></div>
  <div id="hint">WASD — движение · МЫШЬ — обзор · ЛКМ — огонь · ПКМ — прицел · SHIFT — бег · R — перезарядка · 1–4 — оружие</div><div id="cross"></div><div id="hitmarker">×</div><canvas id="minimap" width="340" height="340"></canvas><div id="combatFeed"></div><div id="teamInfo">BLUE 0/5 · RED 0/5</div><div id="damageFlash"></div><div id="roundInfo">ROUND 01 · TACTICAL TRAINING</div><div id="toast"></div>
  <div id="bottom"><div><div style="font-size:12px;margin-bottom:5px">ЗДОРОВЬЕ <span id="hptext">100</span> · БРОНЯ <span id="armorText">100</span></div><div id="healthWrap"><div id="health"></div></div></div><div><div id="weaponLabel">AK-47 · ASSAULT RIFLE</div><div class="pill" id="mapLabel">DUST II</div><div class="pill">ГРАНАТЫ <b id="grenadeText">2</b> · <span id="roundText">РАУНД 1</span></div></div></div>
  <div id="mobile"><div id="stick"><div id="nub"></div></div><div style="display:flex;gap:7px"><div class="touch" id="grenadeTouch">GREN</div><div class="touch" id="reloadTouch">RELOAD</div><div class="touch" id="fireTouch">FIRE</div><div class="touch" id="jumpTouch">JUMP</div></div></div>
 </div>
 <div id="overlay"><div class="panel" id="mainPanel">
- <h1>NEON STRIKE 3D</h1><p>Тактический FPS · браузерный 3D-шутер</p>
- <div class="row"><button id="play">ИГРАТЬ С БОТАМИ</button><button class="secondary" id="onlineBtn">ОНЛАЙН МАТЧ</button></div>
- <h2>Профиль игрока</h2><div class="row"><input id="nickname" maxlength="20" placeholder="Твой никнейм"><div class="pill" style="display:flex;align-items:center;min-width:125px">ТВОЙ ID: <b id="myFriendId" style="margin-left:6px;color:#8ff">...</b></div></div>
- <h2>Найти друга</h2><div class="row"><input id="friendQuery" maxlength="30" placeholder="Никнейм или ID друга"><button id="friendSearch" class="secondary">ИСКАТЬ</button></div><div id="friendResults" class="sub" aria-live="polite">Ищи игроков по нику или ID. Для поиска игрок должен быть онлайн.</div>
- <h2>Выбор карты</h2><div class="row"><button class="secondary mapBtn" data-map="dust">DUST II</button><button class="secondary mapBtn" data-map="mirage">MIRAGE</button></div>
- <h2>Арсенал</h2><div class="weaponGrid" id="weaponChoices"></div>
- <div class="row"><button class="secondary" id="shopBtn">МАГАЗИН ОРУЖИЯ И СКИНОВ</button></div>
- <p class="sub">ПК: WASD + мышь · Android: виртуальный джойстик и кнопки. Онлайн-режим использует сервер Render и интернет (Wi-Fi/мобильная сеть).</p>
+ <div class="menuHeader"><div class="brandMark"><div class="brandIcon">✦</div><div>NEON STRIKE <span style="color:#76eaff">3D</span><div class="menuStatus">TACTICAL COMBAT SYSTEM</div></div></div><div class="menuStatus"><b>● SYSTEM READY</b> &nbsp; / &nbsp; V6 HD</div></div>
+ <div class="menuLayout">
+  <section class="menuHero">
+   <div class="heroEyebrow">MULTIPLAYER · TACTICAL FPS</div>
+   <div class="heroTitle">ENTER THE<br><span>COMBAT ZONE</span></div>
+   <div class="heroCopy">Выбери сторону, собери арсенал и выходи на поле боя. Тактические карты, динамичные перестрелки и онлайн-сражения.</div>
+   <div class="heroStats"><div class="heroStat"><strong>5v5</strong><small>TEAM BATTLE</small></div><div class="heroStat"><strong>HD</strong><small>TACTICAL WORLD</small></div><div class="heroStat"><strong>2</strong><small>MAPS</small></div></div>
+  </section>
+  <section class="menuControls">
+   <div class="menuSection"><h2>01 / НАЧАТЬ ИГРУ</h2><div class="menuActions"><button id="play">▶ &nbsp; ИГРАТЬ С БОТАМИ</button><button id="onlineBtn">⚡ ОНЛАЙН МАТЧ</button><button class="secondary" id="shopBtn">▣ &nbsp; АРСЕНАЛ И СКИНЫ</button></div></div>
+   <div class="menuSection"><h2>02 / ПРОФИЛЬ ИГРОКА</h2><div class="row"><input id="nickname" maxlength="20" placeholder="Твой никнейм"><div class="pill" style="display:flex;align-items:center;min-width:125px">ID: <b id="myFriendId" style="margin-left:6px;color:#8ff">...</b></div></div><div class="row"><input id="friendQuery" maxlength="30" placeholder="Никнейм или ID друга"><button id="friendSearch" class="secondary">НАЙТИ</button></div><div id="friendResults" class="sub" aria-live="polite">Поиск игроков по никнейму или ID. Игрок должен быть онлайн.</div></div>
+   <div class="menuSection"><h2>03 / ВЫБОР ОПЕРАЦИИ</h2><div class="row"><button class="secondary mapBtn" data-map="dust">DUST II</button><button class="secondary mapBtn" data-map="mirage">MIRAGE</button></div><div class="sub">Выбери карту перед запуском матча.</div></div>
+   <div class="menuSection"><h2>04 / БЫСТРЫЙ ВЫБОР ОРУЖИЯ</h2><div class="weaponGrid" id="weaponChoices"></div></div>
+  </section>
+ </div>
+ <div class="menuFooter"><span>PC: WASD + MOUSE · FIRE: LMB · AIM: RMB</span><span>MOBILE: TOUCH CONTROLS · ONLINE: INTERNET REQUIRED</span></div>
 </div>
 <div class="panel" id="shop"><h1>ОРУЖЕЙНЫЙ МАГАЗИН</h1><p>Выбери оружие и внешний вид. Покупки в этой демоверсии сохраняются только до перезагрузки.</p><div id="shopItems" class="weaponGrid"></div><div class="row"><button id="shopBack" class="secondary">НАЗАД</button></div></div>
 </div>
@@ -94,7 +166,15 @@ function proceduralTexture(base,kind='concrete'){
  for(let i=0;i<26000;i++){let v=Math.random()*255,a=kind==='sand'?.11:.08;x.fillStyle=`rgba(${v},${v},${v},${a})`;let z=Math.random()*512;x.fillRect(Math.random()*512,z,1+Math.random()*3,1+Math.random()*2)}
  if(kind==='brick'){for(let y=0;y<512;y+=54){x.fillStyle='rgba(25,20,16,.55)';x.fillRect(0,y,512,5);for(let xx=(y/54%2)*48;xx<512;xx+=96)x.fillRect(xx,y,4,54)}}
  if(kind==='metal'){for(let xx=12;xx<512;xx+=38){x.fillStyle='rgba(0,0,0,.24)';x.fillRect(xx,0,3,512);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(xx+3,0,2,512)}}
- if(kind==='sand'){for(let i=0;i<900;i++){x.fillStyle='rgba(90,60,30,.12)';x.beginPath();x.ellipse(Math.random()*512,Math.random()*512,Math.random()*8+2,Math.random()*2+1,0,0,7);x.fill()}}
+ if(kind==='sand'){for(let i=0;i<1800;i++){x.fillStyle=`rgba(${70+Math.random()*55|0},${48+Math.random()*38|0},${25+Math.random()*25|0},${.06+Math.random()*.12})`;x.beginPath();x.ellipse(Math.random()*512,Math.random()*512,Math.random()*9+1,Math.random()*2+0.5,Math.random()*3,0,Math.PI*2);x.fill()}}
+ // V6: layered surface wear, fine scratches, chips and subtle roughness cues
+ for(let i=0;i<1500;i++){let px=Math.random()*512,py=Math.random()*512;
+  if(kind==='metal'){x.strokeStyle=Math.random()>.5?'rgba(220,235,245,.16)':'rgba(0,0,0,.2)';x.lineWidth=Math.random()*1.5+.25;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-.5)*34,py+(Math.random()-.5)*5);x.stroke()}
+  else if(kind==='concrete'||kind==='brick'){x.fillStyle=Math.random()>.5?'rgba(235,226,205,.10)':'rgba(20,25,30,.12)';x.beginPath();x.arc(px,py,Math.random()*2.2+.3,0,Math.PI*2);x.fill()}
+ }
+ if(kind==='concrete'){for(let i=0;i<22;i++){let px=Math.random()*512,py=Math.random()*512;x.strokeStyle='rgba(30,35,38,.16)';x.lineWidth=1+Math.random()*2;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-.5)*24,py+Math.random()*30);x.lineTo(px+(Math.random()-.5)*32,py+Math.random()*48);x.stroke()}}
+ if(kind==='metal'){for(let y=16;y<512;y+=64){x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,y,512,1);for(let xx=18;xx<512;xx+=76){x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.arc(xx,y+8,3,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.arc(xx-1,y+7,1.2,0,Math.PI*2);x.fill()}}}
+ if(kind==='brick'){for(let y=27;y<512;y+=54){for(let xx=26;xx<512;xx+=96){x.fillStyle='rgba(0,0,0,.14)';x.fillRect(xx,y,2,2)}}}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,5);t.anisotropy=8;return t;
 }
 function surfaceMaterial(color,kind,roughness=1){return new THREE.MeshStandardMaterial({color,map:proceduralTexture(color,kind),roughness,metalness:kind==='metal'?.48:.02})}

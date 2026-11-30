@@ -1,3 +1,7 @@
+NEON STRIKE 3D V6 — HD TACTICAL MENU
+
+V6 includes a redesigned tactical main menu, richer procedural HD-style surface textures (concrete, sand, brick, metal), and the V5 gameplay features.
+
 # NEON STRIKE 3D — Online Friends Update
 
 ## Render
