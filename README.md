@@ -49,3 +49,11 @@ This update is a lightweight online friend-finder prototype. Search only returns
 - Team counters show current BLUE/RED population; remote player colors reflect assigned team.
 - Online remains a prototype: team assignment and player movement sync work, but authoritative PvP hit registration, matchmaking, persistent parties and account database are not implemented.
 - Controls: G grenade, R reload, WASD, mouse, left click, right click aim, Shift sprint.
+
+
+## V6.1 repair / mobile / AI agent
+- Repaired online socket lifecycle and friend-search connection handling.
+- Added touch jump, fullscreen request, landscape orientation lock with portrait fallback prompt.
+- Added responsive HUD and viewport scaling for phones/tablets/desktops.
+- Added one AI teammate that follows the player and fights bots; can be toggled in the menu.
+- Added MCP-compatible JSON-RPC endpoint at POST /mcp. See MCP_GAME_AGENT.md.

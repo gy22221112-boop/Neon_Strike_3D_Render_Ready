@@ -8,7 +8,28 @@ const io = new Server(server, { cors: { origin: '*' } });
 const players = new Map();
 const byFriendId = new Map();
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('/health', (_req,res)=>res.json({ok:true,players:players.size}));
+app.get('/health', (_req,res)=>res.json({ok:true,players:players.size,mcp:'/mcp'}));
+app.post('/mcp', express.json(), (req,res) => {
+ const msg=req.body||{},id=msg.id??null,method=msg.method,reply=result=>res.json({jsonrpc:'2.0',id,result});
+ if(method==='initialize')return reply({protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'neon-strike-game-agent',version:'1.0.0'}});
+ if(method==='notifications/initialized')return res.status(202).end();
+ if(method==='ping')return reply({});
+ if(method==='tools/list')return reply({tools:[
+  {name:'get_game_status',description:'Get current online lobby status and player teams.',inputSchema:{type:'object',properties:{},additionalProperties:false}},
+  {name:'set_ai_teammate',description:'Enable or disable the local AI teammate for a player currently in the game.',inputSchema:{type:'object',properties:{playerId:{type:'string'},enabled:{type:'boolean'}},required:['playerId','enabled'],additionalProperties:false}},
+  {name:'set_ai_mode',description:'Set AI teammate behaviour: follow, defend, or attack.',inputSchema:{type:'object',properties:{playerId:{type:'string'},mode:{type:'string',enum:['follow','defend','attack']}},required:['playerId','mode'],additionalProperties:false}}
+ ]});
+ if(method==='tools/call'){
+  const name=msg.params?.name,args=msg.params?.arguments||{};
+  if(name==='get_game_status')return reply({content:[{type:'text',text:JSON.stringify({players:players.size,lobby:[...players.values()].map(({friendId,name,team})=>({friendId,name,team}))})}]});
+  const target=byFriendId.get(String(args.playerId||'').toUpperCase());
+  if(!target||!players.has(target))return reply({isError:true,content:[{type:'text',text:'Player is not online. Start an online session first.'}]});
+  if(name==='set_ai_teammate'&&typeof args.enabled==='boolean'){io.to(target).emit('agentCommand',{enabled:args.enabled});return reply({content:[{type:'text',text:'AI teammate command sent to '+args.playerId}]});}
+  if(name==='set_ai_mode'&&['follow','defend','attack'].includes(args.mode)){io.to(target).emit('agentCommand',{mode:args.mode});return reply({content:[{type:'text',text:'AI mode command sent: '+args.mode}]});}
+  return reply({isError:true,content:[{type:'text',text:'Unknown tool or invalid arguments'}]});
+ }
+ return res.status(400).json({jsonrpc:'2.0',id,error:{code:-32601,message:'Method not found'}});
+});
 io.on('connection', socket => {
   socket.on('join', data => {
     if(!players.has(socket.id) && players.size>=10){socket.emit('matchFull',{message:'Матч 5 на 5 заполнен'});return;}
