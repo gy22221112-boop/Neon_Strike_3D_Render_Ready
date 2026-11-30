@@ -1,8 +1,8 @@
 {
   "name": "neon-strike-3d-v2",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "Enhanced browser FPS with recoil, ADS, larger arenas and procedural textured surfaces",
+  "description": "NEON STRIKE 3D V4 tactical FPS with headshots, combat feed, minimap and animated bots",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

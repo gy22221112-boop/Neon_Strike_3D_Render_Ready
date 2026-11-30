@@ -24,3 +24,14 @@ This update is a lightweight online friend-finder prototype. Search only returns
 - Increased bot count and larger play bounds.
 - Controls: WASD move, mouse look, left click fire, right click aim, Shift sprint, R reload, 1–4 weapons.
 - This remains a browser FPS prototype, not a photorealistic AAA game; online combat remains a lightweight Socket.IO prototype.
+
+
+## V4 tactical combat update
+- More detailed procedural humanoid bots with helmet, vest, arms, legs and rifle.
+- Bot limb movement while advancing.
+- Headshot hit zones with doubled damage.
+- Tactical minimap showing player and active bots.
+- Combat feed for hits, headshots and eliminations.
+- Red damage-edge flash when player is hit.
+- No new server dependencies; Render remains `npm install` / `npm start`.
+- Still a browser-game prototype; character meshes are procedural, not imported photorealistic scanned assets.
