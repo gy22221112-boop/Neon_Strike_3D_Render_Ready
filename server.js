@@ -11,10 +11,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (_req,res)=>res.json({ok:true,players:players.size}));
 io.on('connection', socket => {
   socket.on('join', data => {
+    if(!players.has(socket.id) && players.size>=10){socket.emit('matchFull',{message:'Матч 5 на 5 заполнен'});return;}
     const friendId = String(data?.friendId || '').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16) || ('NS-'+Math.random().toString(36).slice(2,8).toUpperCase());
     const old = byFriendId.get(friendId);
     if (old && old !== socket.id) { players.delete(old); io.to(old).emit('sessionReplaced'); }
-    const player = {id:socket.id,friendId,name:String(data?.name||'Player').trim().slice(0,20)||'Player',x:0,z:18,yaw:0};
+    const blueCount=[...players.values()].filter(p=>p.team==='BLUE').length; const redCount=[...players.values()].filter(p=>p.team==='RED').length; const team=blueCount<=redCount?'BLUE':'RED';
+    const player = {id:socket.id,team,friendId,name:String(data?.name||'Player').trim().slice(0,20)||'Player',x:0,z:18,yaw:0};
     players.set(socket.id,player); byFriendId.set(friendId,socket.id);
     io.emit('players',[...players.values()]);
     socket.emit('identity',{friendId});
@@ -32,8 +34,8 @@ io.on('connection', socket => {
   });
   socket.on('move', data => {
     const p=players.get(socket.id); if(!p||!data)return;
-    p.x=Math.max(-25,Math.min(25,Number(data.x)||0));
-    p.z=Math.max(-23,Math.min(23,Number(data.z)||0));
+    p.x=Math.max(-78,Math.min(78,Number(data.x)||0));
+    p.z=Math.max(-74,Math.min(74,Number(data.z)||0));
     p.yaw=Number(data.yaw)||0;
     socket.broadcast.emit('players',[...players.values()]);
   });

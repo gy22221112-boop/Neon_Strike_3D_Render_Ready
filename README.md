@@ -35,3 +35,13 @@ This update is a lightweight online friend-finder prototype. Search only returns
 - Red damage-edge flash when player is hit.
 - No new server dependencies; Render remains `npm install` / `npm start`.
 - Still a browser-game prototype; character meshes are procedural, not imported photorealistic scanned assets.
+
+
+## V5 tactical systems
+- Armor absorbs 60% of incoming bot damage until depleted.
+- Two throwable grenades per match; G key or mobile grenade button. Explosions damage nearby bots.
+- Wave/round progression: next round restores some armor and grants a grenade.
+- Online lobby assigns connected players to BLUE/RED teams and caps the room at 10 players (5v5).
+- Team counters show current BLUE/RED population; remote player colors reflect assigned team.
+- Online remains a prototype: team assignment and player movement sync work, but authoritative PvP hit registration, matchmaking, persistent parties and account database are not implemented.
+- Controls: G grenade, R reload, WASD, mouse, left click, right click aim, Shift sprint.
