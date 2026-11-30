@@ -1,31 +1,26 @@
-# NEON STRIKE 3D — V3 REALISTIC
-
-Browser FPS prototype for Render (Node.js + Express + Socket.IO).
-
-## Run locally
-
-```bash
-npm install
-npm start
-```
-
-Open http://localhost:10000
+# NEON STRIKE 3D — Online Friends Update
 
 ## Render
-
 - Runtime: Node
 - Build command: `npm install`
 - Start command: `npm start`
 - Health check: `/health`
 
-## V3 visual update
+## New friend features
+- Player nickname entry (up to 20 characters).
+- A generated friend ID (`NS-XXXXXX`) stored in the browser's localStorage.
+- Search currently connected players by nickname or friend ID.
+- Send a friend request to an online player; the recipient sees an in-game notification.
+- Existing Socket.IO multiplayer movement remains enabled.
 
-- Locally generated, tileable surface maps for sand, concrete, asphalt and corrugated metal; generated in-browser so the game does not depend on third-party texture hosting.
-- More detailed humanoid bot silhouettes with helmet, vest, rifle, separate limbs and simple walk-cycle animation.
-- Existing weapon selection, maps, bots, HUD and Socket.IO multiplayer prototype retained.
+## Important limitations
+This update is a lightweight online friend-finder prototype. Search only returns players who are currently connected to this Render service. Friend requests are notifications, not a persistent accepted-friends list. IDs are stored in the player's browser; clearing browser storage or switching devices creates a new ID. Persistent accounts, cross-device identity, accepted friend lists, and offline search require a database and account authentication.
 
-The surface materials are newly generated procedural artwork. Poly Haven and ambientCG are suggested sources for future CC0 photogrammetry/PBR upgrades; this archive does not bundle downloaded assets from those libraries.
 
-## Current limitations
-
-This remains a lightweight browser FPS prototype. Bot/player models are built from Three.js geometry rather than imported photorealistic character rigs; weapon models remain procedural. Multiplayer is a basic position/event sync prototype, not authoritative competitive networking.
+## V3 gameplay and graphics update
+- Expanded arena footprint and longer sight lines on both maps.
+- Procedurally generated tileable surface maps for sand, concrete, brick and corrugated-metal style surfaces.
+- Weapon recoil impulse, reticle kick/recovery, hit marker, right-click aim-down-sights and sprint.
+- Increased bot count and larger play bounds.
+- Controls: WASD move, mouse look, left click fire, right click aim, Shift sprint, R reload, 1–4 weapons.
+- This remains a browser FPS prototype, not a photorealistic AAA game; online combat remains a lightweight Socket.IO prototype.

@@ -1,8 +1,8 @@
 {
   "name": "neon-strike-3d-v2",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Three.js browser FPS with bots and Socket.IO multiplayer",
+  "description": "Enhanced browser FPS with recoil, ADS, larger arenas and procedural textured surfaces",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
