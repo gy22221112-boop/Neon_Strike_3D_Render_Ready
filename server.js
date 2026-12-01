@@ -108,15 +108,30 @@ io.on('connection', socket => {
 
   socket.on('leaveRoom', () => joinRoom(socket, PUBLIC));
 
+  // «В МАТЧ»: if the sender is in the shared lobby, first open a private room for them, then invite.
   socket.on('roomInvite', data => {
     const me = players.get(socket.id);
     const to = String(data?.to || '').toUpperCase();
     if (!me || !to) return;
-    if (me.room === PUBLIC) { socket.emit('friendRequestStatus', { ok: false, message: 'Сначала создай приватную комнату' }); return; }
+    if (me.room === PUBLIC) {
+      const code = newRoomCode();
+      rooms.set(code, new Set());
+      joinRoom(socket, code);
+    }
     const target = byFriendId.get(to);
     if (!target) { socket.emit('friendRequestStatus', { ok: false, message: 'Друг не в сети' }); return; }
     io.to(target).emit('roomInvite', { code: me.room, friendId: me.friendId, name: me.name });
-    socket.emit('friendRequestStatus', { ok: true, message: 'Приглашение отправлено' });
+    socket.emit('friendRequestStatus', { ok: true, message: 'Приглашение отправлено. Ждём друга' });
+  });
+
+  // Friend accepted an invite: join their room and tell the inviter to start the match together.
+  socket.on('acceptInvite', data => {
+    const code = String(data?.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const from = String(data?.from || '').toUpperCase();
+    if (!rooms.has(code)) { socket.emit('roomError', { message: 'Приглашение устарело: комната закрыта' }); return; }
+    if (!joinRoom(socket, code)) return;
+    const inviter = byFriendId.get(from);
+    if (inviter) io.to(inviter).emit('roomAccepted', { code, friendId: players.get(socket.id)?.friendId, name: players.get(socket.id)?.name });
   });
 
   socket.on('searchPlayers', query => {

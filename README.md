@@ -88,3 +88,8 @@ This update is a lightweight online friend-finder prototype. Search only returns
 - Touch controls (phones/tablets, landscape): left stick moves (forward is up; the sign was inverted before), SPRINT, FIRE (hold for automatic weapons), AIM (hold), RELOAD, GRENADE (shows count), WEAPON (next). Right side drag turns the camera. Multi-touch works through pointer events.
 - Mouse: hold the left button for automatic fire (previously only one shot per click).
 - Phone HUD is laid out in two columns: status on the left, actions on the right; minimap is smaller; hint and combat feed are hidden on touch devices.
+
+## V12 — friend matches and touch look fixes
+- «В МАТЧ» works from the shared lobby: it opens a private room automatically and invites the friend.
+- Accepting an invite joins the room and starts the online match; the inviter starts their online match when the friend accepts.
+- Touch look works from any free area of the screen (previously only the right 65%).

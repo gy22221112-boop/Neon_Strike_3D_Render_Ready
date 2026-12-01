@@ -128,7 +128,7 @@ html,body{position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-be
 <body>
 <div id="rotateHint"><div class="phone"></div><div>Поверни телефон горизонтально<br><span style="font-weight:600;color:#9fb8cc;font-size:12px">Игра работает в ландшафтном режиме</span></div></div>
 <div id="hud">
- <div id="top"><div class="pill">NEON STRIKE <span style="color:#67e5ff">3D / V11</span></div><div class="pill">СЧЁТ <span id="score">0</span> · УБИЙСТВА <span id="kills">0</span></div><div class="pill">ПАТРОНЫ <span id="ammo">30</span>/<span id="mag">30</span></div><div class="pill">ОНЛАЙН <span id="online">1</span></div></div>
+ <div id="top"><div class="pill">NEON STRIKE <span style="color:#67e5ff">3D / V12</span></div><div class="pill">СЧЁТ <span id="score">0</span> · УБИЙСТВА <span id="kills">0</span></div><div class="pill">ПАТРОНЫ <span id="ammo">30</span>/<span id="mag">30</span></div><div class="pill">ОНЛАЙН <span id="online">1</span></div></div>
  <div id="hint">WASD — движение · МЫШЬ — обзор · ЛКМ — огонь · ПКМ — прицел · SHIFT — бег · R — перезарядка · 1–0 — оружие · ESC — меню</div><div id="cross"></div><div id="hitmarker">×</div><canvas id="minimap" width="340" height="340"></canvas><div id="combatFeed"></div><div id="teamInfo">BLUE 0/5 · RED 0/5</div><div id="damageFlash"></div><div id="roundInfo">ROUND 01 · TACTICAL TRAINING</div><div id="toast"></div><button id="menuBtn" class="hudBtn">☰ МЕНЮ</button>
  <div id="bottom"><div><div style="font-size:12px;margin-bottom:5px">ЗДОРОВЬЕ <span id="hptext">100</span> · БРОНЯ <span id="armorText">100</span></div><div id="healthWrap"><div id="health"></div></div></div><div><div id="weaponLabel">AK-47 · ASSAULT RIFLE</div><div class="pill" id="mapLabel">DUST II</div><div class="pill">ГРАНАТЫ <b id="grenadeText">2</b> · <span id="roundText">РАУНД 1</span></div></div></div>
  <div id="mobile"><div id="stick"><div id="nub"></div></div><div class="touch sprint" data-act="sprint">БЕГ</div><div class="touch fire" data-act="fire">ОГОНЬ</div><div class="touch aim" data-act="aim">ПРИЦЕЛ</div><div class="touch reload" data-act="reload">R</div><div class="touch gren" data-act="gren">G</div><div class="touch wpn" data-act="weapon">ОРУЖ.</div></div>
@@ -412,6 +412,7 @@ function ensureSocket(){
  socket.on('presence',list=>{onlineIds=new Set(list||[]);renderFriends()});
  socket.on('roomJoined',r=>{currentRoom=r.code||'PUBLIC';toast(r.private?'КОМНАТА '+currentRoom+' · пригласи друзей':'ОБЩЕЕ ЛОББИ');renderRoom()});
  socket.on('roomInvite',addInvite);
+ socket.on('roomAccepted',r=>{toast(r.name+' принял приглашение — запускаем матч');if(!running)startGame(true)});
  socket.on('roomError',r=>toast(r.message||'Ошибка комнаты'));
  return socket;
 }
@@ -427,7 +428,7 @@ function removeFriend(fid){friends=friends.filter(f=>f.friendId!==fid);saveFrien
 function mkBtn(text,fn,cls){const b=document.createElement('button');b.textContent=text;if(cls)b.className=cls;b.onclick=fn;return b}
 function mkRow(text){const d=document.createElement('div');d.className='row';d.style.alignItems='center';const s=document.createElement('span');s.textContent=text;s.style.flex='2';d.append(s);return d}
 function addInvite(inv){if(!inv||!inv.code)return;if(invites.some(i=>i.code===inv.code))return;invites.push({code:inv.code,name:inv.name||'Player',friendId:inv.friendId||''});renderFriends();toast('ПРИГЛАШЕНИЕ В МАТЧ от '+(inv.name||'друга'))}
-function acceptInvite(code){invites=invites.filter(i=>i.code!==code);renderFriends();ensureSocket().emit('joinRoom',{code})}
+function acceptInvite(code){const inv=invites.find(i=>i.code===code);invites=invites.filter(i=>i.code!==code);renderFriends();ensureSocket().emit('acceptInvite',{code,from:inv?inv.friendId:''});if(!running)startGame(true)}
 function declineInvite(code){invites=invites.filter(i=>i.code!==code);renderFriends()}
 function renderRoom(){const el=$('roomStatus');if(el)el.textContent=currentRoom==='PUBLIC'?'Сейчас общее лобби: играешь со всеми онлайн. Создай комнату, чтобы играть с друзьями.':'Приватная комната '+currentRoom+'. Пригласи друзей кнопкой «В МАТЧ» в списке друзей или дай им код.';renderFriends()}
 function renderFriends(){
@@ -436,7 +437,7 @@ function renderFriends(){
  inc.innerHTML='';if(!incoming.length)inc.textContent='Нет входящих заявок.';
  for(const r of incoming){const row=mkRow(r.name+' · '+r.friendId);row.append(mkBtn('ПРИНЯТЬ',()=>acceptReq(r.friendId)),mkBtn('ОТКЛОНИТЬ',()=>declineReq(r.friendId),'secondary'));inc.append(row)}
  fl.innerHTML='';if(!friends.length)fl.textContent='Пока никого. Найди игрока выше и отправь заявку.';
- for(const f of friends){const on=onlineIds.has(f.friendId);const row=mkRow((on?'🟢 онлайн':'⚪ офлайн')+' · '+f.name+' · '+f.friendId);if(on&&currentRoom!=='PUBLIC')row.append(mkBtn('В МАТЧ',()=>ensureSocket().emit('roomInvite',{to:f.friendId})));row.append(mkBtn('УДАЛИТЬ',()=>removeFriend(f.friendId),'secondary'));fl.append(row)}
+ for(const f of friends){const on=onlineIds.has(f.friendId);const row=mkRow((on?'🟢 онлайн':'⚪ офлайн')+' · '+f.name+' · '+f.friendId);if(on)row.append(mkBtn('В МАТЧ',()=>{ensureSocket().emit('roomInvite',{to:f.friendId});toast('Приглашаем '+f.name+' в матч...')}));row.append(mkBtn('УДАЛИТЬ',()=>removeFriend(f.friendId),'secondary'));fl.append(row)}
 }
 function animate(){requestAnimationFrame(animate);if(!renderer)return;let dt=Math.min(clock.getDelta(),.04);if(running&&(mouseFire||fireHeld)&&defs[weapon].auto)shoot();
  if(running){let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),dir=new THREE.Vector3();dir.addScaledVector(f,(keys.KeyW?1:0)-(keys.KeyS?1:0)+moveY);dir.addScaledVector(r,(keys.KeyD?1:0)-(keys.KeyA?1:0)+moveX);if(dir.length())dir.normalize();camera.position.addScaledVector(dir,(keys.ShiftLeft||sprintHeld?9.5:6.2)*dt);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-78,78);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-74,74);resolvePos(camera.position,.45);camera.rotation.set(pitch-recoil*.0007,yaw,0,'YXZ');recoil=Math.max(0,recoil-dt*18);camera.fov=THREE.MathUtils.lerp(camera.fov,aiming?(weapon==='AWP'?28:48):76,Math.min(1,dt*12));camera.updateProjectionMatrix();
@@ -479,7 +480,7 @@ document.addEventListener('pointerdown',e=>{
  const btn=e.target.closest?.('[data-act]');
  if(btn){touchOwners.set(e.pointerId,{role:'act',act:btn.dataset.act});pressAct(btn.dataset.act);e.preventDefault();return}
  if(e.target.closest?.('#stick')){touchOwners.set(e.pointerId,{role:'stick'});stickMove(e);e.preventDefault();return}
- if(e.clientX>innerWidth*.35&&!e.target.closest?.('#menuBtn')){touchOwners.set(e.pointerId,{role:'look',x:e.clientX,y:e.clientY})}
+ if(!e.target.closest?.('#menuBtn')){touchOwners.set(e.pointerId,{role:'look',x:e.clientX,y:e.clientY})}
 },{passive:false});
 document.addEventListener('pointermove',e=>{
  const o=touchOwners.get(e.pointerId);if(!o||!running)return;
