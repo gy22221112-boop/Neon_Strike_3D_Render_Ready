@@ -53,6 +53,7 @@ export function normalizeWeapon(model) {
 
   const b = new THREE.Box3().setFromObject(wrap);
   wrap.userData.muzzle = new THREE.Vector3(GUN_REST.x, GUN_REST.y + 0.02, b.min.z);
+  wrap.userData.centre = c.clone();   // offset between the model origin and its centre, used by placeWeapon
   wrap.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; o.frustumCulled = false; } });
   return wrap;
 }
@@ -65,7 +66,16 @@ export async function loadWeaponModel(file) {
   const base = await cache.get(file);
   const copy = base.clone(true);
   copy.userData.muzzle = base.userData.muzzle.clone();
+  copy.userData.centre = base.userData.centre.clone();
   return copy;
+}
+
+// Put a weapon model at a chosen spot in its parent's space (e.g. a bot's hands) and move its muzzle with it.
+export function placeWeapon(model, target) {
+  const old = model.position.clone();
+  model.position.copy(target).sub(model.userData.centre);
+  model.userData.muzzle.add(model.position.clone().sub(old));
+  return model;
 }
 
 // Warm the cache so the first weapon switch does not stall.

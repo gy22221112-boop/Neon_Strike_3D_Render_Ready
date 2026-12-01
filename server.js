@@ -2,51 +2,121 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
-const players = new Map();     // socket.id -> player
-const byFriendId = new Map();  // friendId -> socket.id
-// Friend requests sent to players who were offline. Kept in memory: lost on restart.
-const pending = new Map();     // target friendId -> [{ friendId, name }]
+const PUBLIC = 'PUBLIC';           // shared lobby: anyone who does not pick a room
+const MAX_ROOM = 10;               // 5v5
+const players = new Map();         // socket.id -> player
+const byFriendId = new Map();      // friendId -> socket.id
+const rooms = new Map();           // room code -> Set of socket.id (PUBLIC always exists)
+rooms.set(PUBLIC, new Set());
+// Friend requests sent to players who were offline. In memory: lost on restart.
+const pending = new Map();         // target friendId -> [{ friendId, name }]
 const MAX_PENDING_PER_PLAYER = 50;
 const MAX_PENDING_TARGETS = 1000;
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('/health', (_req, res) => res.json({ ok: true, players: players.size }));
+app.get('/health', (_req, res) => res.json({ ok: true, players: players.size, rooms: rooms.size - 1 }));
 
-function removePending(target, fromFriendId) {
-  const list = pending.get(target);
-  if (!list) return;
-  const rest = list.filter(r => r.friendId !== fromFriendId);
-  if (rest.length) pending.set(target, rest); else pending.delete(target);
+function roomPlayers(code) {
+  return [...(rooms.get(code) || [])].map(id => players.get(id)).filter(Boolean);
+}
+function broadcastRoom(code) {
+  io.to(code).emit('players', roomPlayers(code));
+}
+function broadcastPresence() {
+  io.emit('presence', [...byFriendId.keys()]);
+}
+function leaveRoom(socketId) {
+  const p = players.get(socketId);
+  if (!p) return;
+  const set = rooms.get(p.room);
+  if (set) {
+    set.delete(socketId);
+    if (set.size === 0 && p.room !== PUBLIC) rooms.delete(p.room);
+    else broadcastRoom(p.room);
+  }
+}
+function joinRoom(socket, code) {
+  const p = players.get(socket.id);
+  if (!p) return false;
+  const set = rooms.get(code);
+  if (!set) { socket.emit('roomError', { message: 'Комната не найдена' }); return false; }
+  if (set.size >= MAX_ROOM && !set.has(socket.id)) { socket.emit('matchFull', { message: 'Комната заполнена (5 на 5)' }); return false; }
+  if (p.room !== code) {
+    leaveRoom(socket.id);
+    socket.leave(p.room);
+    p.room = code;
+  }
+  socket.join(code);
+  set.add(socket.id);
+  // Team is balanced inside the room: join the smaller side.
+  const blue = roomPlayers(code).filter(x => x.team === 'BLUE').length;
+  const red = roomPlayers(code).filter(x => x.team === 'RED').length;
+  p.team = blue <= red ? 'BLUE' : 'RED';
+  socket.emit('roomJoined', { code, private: code !== PUBLIC });
+  broadcastRoom(code);
+  return true;
+}
+function newRoomCode() {
+  let code;
+  do { code = crypto.randomBytes(3).toString('hex').toUpperCase(); } while (rooms.has(code));
+  return code;
 }
 
 io.on('connection', socket => {
   socket.on('join', data => {
-    if (!players.has(socket.id) && players.size >= 10) {
-      socket.emit('matchFull', { message: 'Матч 5 на 5 заполнен' });
-      return;
-    }
     const friendId = String(data?.friendId || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16)
-      || ('NS-' + Math.random().toString(36).slice(2, 8).toUpperCase());
+      || ('NS-' + crypto.randomBytes(3).toString('hex').toUpperCase());
     const old = byFriendId.get(friendId);
-    if (old && old !== socket.id) { players.delete(old); io.to(old).emit('sessionReplaced'); }
-    const blueCount = [...players.values()].filter(p => p.team === 'BLUE').length;
-    const redCount = [...players.values()].filter(p => p.team === 'RED').length;
-    const team = blueCount <= redCount ? 'BLUE' : 'RED';
+    if (old && old !== socket.id) {
+      if (players.has(old)) { leaveRoom(old); players.delete(old); }
+      io.to(old).emit('sessionReplaced');
+    }
     const player = {
-      id: socket.id, team, friendId,
+      id: socket.id, team: 'BLUE', friendId, room: PUBLIC,
       name: String(data?.name || 'Player').trim().slice(0, 20) || 'Player',
       x: 0, z: 18, yaw: 0,
     };
     players.set(socket.id, player);
     byFriendId.set(friendId, socket.id);
-    io.emit('players', [...players.values()]);
     socket.emit('identity', { friendId });
     socket.emit('pendingRequests', pending.get(friendId) || []);
+    const wanted = String(data?.room || '').toUpperCase();
+    if (wanted && wanted !== PUBLIC && rooms.has(wanted)) joinRoom(socket, wanted);
+    else joinRoom(socket, PUBLIC);
+    broadcastPresence();
+  });
+
+  socket.on('createRoom', () => {
+    const p = players.get(socket.id);
+    if (!p) return;
+    const code = newRoomCode();
+    rooms.set(code, new Set());
+    joinRoom(socket, code);
+  });
+
+  socket.on('joinRoom', data => {
+    const code = String(data?.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!code) return;
+    joinRoom(socket, code === PUBLIC ? PUBLIC : code);
+  });
+
+  socket.on('leaveRoom', () => joinRoom(socket, PUBLIC));
+
+  socket.on('roomInvite', data => {
+    const me = players.get(socket.id);
+    const to = String(data?.to || '').toUpperCase();
+    if (!me || !to) return;
+    if (me.room === PUBLIC) { socket.emit('friendRequestStatus', { ok: false, message: 'Сначала создай приватную комнату' }); return; }
+    const target = byFriendId.get(to);
+    if (!target) { socket.emit('friendRequestStatus', { ok: false, message: 'Друг не в сети' }); return; }
+    io.to(target).emit('roomInvite', { code: me.room, friendId: me.friendId, name: me.name });
+    socket.emit('friendRequestStatus', { ok: true, message: 'Приглашение отправлено' });
   });
 
   socket.on('searchPlayers', query => {
@@ -70,7 +140,6 @@ io.on('connection', socket => {
       socket.emit('friendRequestStatus', { ok: true, message: 'Заявка отправлена' });
       return;
     }
-    // Target is offline: store the request until they next join.
     if (!pending.has(to) && pending.size >= MAX_PENDING_TARGETS) {
       socket.emit('friendRequestStatus', { ok: false, message: 'Сервер не принимает заявки, попробуй позже' });
       return;
@@ -83,7 +152,6 @@ io.on('connection', socket => {
     socket.emit('friendRequestStatus', { ok: true, message: 'Игрок не в сети: заявка появится при его входе' });
   });
 
-  // The accepting player tells the requester; the client stores the friendship locally.
   socket.on('friendAccept', data => {
     const me = players.get(socket.id);
     const to = String(data?.to || '').toUpperCase();
@@ -105,19 +173,31 @@ io.on('connection', socket => {
     p.x = Math.max(-78, Math.min(78, Number(data.x) || 0));
     p.z = Math.max(-74, Math.min(74, Number(data.z) || 0));
     p.yaw = Number(data.yaw) || 0;
-    socket.broadcast.emit('players', [...players.values()]);
+    socket.to(p.room).emit('players', roomPlayers(p.room));
   });
 
-  socket.on('shoot', data => socket.broadcast.emit('opponentShot', { id: socket.id, weapon: String(data?.weapon || '') }));
+  socket.on('shoot', data => {
+    const p = players.get(socket.id);
+    if (p) socket.to(p.room).emit('opponentShot', { id: socket.id, weapon: String(data?.weapon || '') });
+  });
 
   socket.on('disconnect', () => {
     const p = players.get(socket.id);
+    if (!p) return;
+    leaveRoom(socket.id);
     players.delete(socket.id);
-    if (p && byFriendId.get(p.friendId) === socket.id) byFriendId.delete(p.friendId);
-    io.emit('players', [...players.values()]);
+    if (byFriendId.get(p.friendId) === socket.id) byFriendId.delete(p.friendId);
     io.emit('playerLeft', socket.id);
+    broadcastPresence();
   });
 });
+
+function removePending(target, fromFriendId) {
+  const list = pending.get(target);
+  if (!list) return;
+  const rest = list.filter(r => r.friendId !== fromFriendId);
+  if (rest.length) pending.set(target, rest); else pending.delete(target);
+}
 
 const port = process.env.PORT || 10000;
 server.listen(port, '0.0.0.0', () => console.log('NEON STRIKE server listening on ' + port));

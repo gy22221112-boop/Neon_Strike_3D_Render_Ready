@@ -1,6 +1,6 @@
 {
   "name": "neon-strike-3d-v2",
-  "version": "9.0.0",
+  "version": "11.0.0",
   "private": true,
   "description": "NEON STRIKE 3D V5: tactical rounds, armor, grenades and 5v5 team assignment",
   "main": "server.js",

@@ -74,3 +74,17 @@ This update is a lightweight online friend-finder prototype. Search only returns
 - Friends section: incoming requests (accept / decline), friends list with online status, requests to players who are offline are stored on the server until they join (in memory, lost on restart).
 - Fixed: round-over/pause screen crashed on a missing `h1`; offline match start used `socket` before it existed.
 - Single socket connection for the whole app (presence, friends, online match).
+
+## V10 — play with friends + corridor map
+- Private rooms: «СОЗДАТЬ КОМНАТУ ДЛЯ ДРУЗЕЙ» gives a 6-character code; «В МАТЧ» next to an online friend sends an invite; invitations are accepted in «ПРИГЛАШЕНИЯ В МАТЧ». You can also enter a code manually.
+- Everyone else stays in the shared lobby (PUBLIC); room players only see and hear each other. Rooms hold up to 10 players (5v5) and are removed when empty.
+- Online status is a separate `presence` event, so friends see who is online across rooms.
+- New map «СТАНЦИЯ» built from the Unity EnvironmentPack corridor modules (`public/models/corridors/`, loaded by `public/js/corridors.js`). Walls become collision boxes. The hall is straight; the corner, T-junction and cross pieces are placed as separate blocks and are not connected to the hall yet.
+- Known limits: rooms and friend requests are in memory and reset on server restart; the station map has no connected branches yet.
+
+## V11 — bot weapons + phone controls
+- Every bot carries a random FBX weapon from the bundled set (placed in its right hand, barrel towards the player). Bots show a muzzle flash and a tracer when they fire.
+- Bots now face the player with their weapon (previously the barrel pointed away).
+- Touch controls (phones/tablets, landscape): left stick moves (forward is up; the sign was inverted before), SPRINT, FIRE (hold for automatic weapons), AIM (hold), RELOAD, GRENADE (shows count), WEAPON (next). Right side drag turns the camera. Multi-touch works through pointer events.
+- Mouse: hold the left button for automatic fire (previously only one shot per click).
+- Phone HUD is laid out in two columns: status on the left, actions on the right; minimap is smaller; hint and combat feed are hidden on touch devices.
