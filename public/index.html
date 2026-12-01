@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>NEON STRIKE 3D — V6 HD TACTICAL</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NEON STRIKE 3D — V7 HD TACTICAL</title>
 <style>
 :root{--cyan:#6deaff;--blue:#167bff;--panel:#071321eF;--line:#5bdcff66}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;color:#fff;font-family:Inter,Arial,sans-serif}
@@ -32,7 +32,7 @@ h1{font-size:clamp(28px,6vw,42px);letter-spacing:2px;margin:0;color:#9befff}h2{f
 .touch{min-width:58px;height:58px;border-radius:50%;background:#102e50cc;border:1px solid #78dfff99;display:grid;place-items:center;font-size:11px;font-weight:900;touch-action:none;user-select:none}
 @media(pointer:coarse){#mobile{display:flex}#bottom{bottom:145px}#hint{top:72px;font-size:10px}#top{font-size:11px}.pill{padding:7px}}
 
-/* V6 HD TACTICAL MENU */
+/* V7 HD TACTICAL MENU */
 :root{--cyan:#9af3ff;--blue:#278dff;--panel:#07111eeF;--line:#72dfff55;--lime:#c7ff70}
 #overlay{align-items:center;justify-content:center;padding:clamp(10px,2.4vw,30px);overflow:auto;
  background:
@@ -95,27 +95,20 @@ h1{font-size:clamp(28px,6vw,42px);letter-spacing:2px;margin:0;color:#9befff}h2{f
  .menuFooter{padding:11px 15px}
 }
 
-
-#orientationNotice{display:none;position:fixed;inset:0;z-index:20;background:#020914;color:#e8faff;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:900}
-#orientationNotice .rotateIcon{font-size:64px;display:block;margin-bottom:16px;animation:rotateHint 1.8s ease-in-out infinite}
-@keyframes rotateHint{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
-#fullscreenBtn{position:fixed;right:12px;top:12px;z-index:7;display:none;padding:9px 12px;font-size:11px}
-#agentBadge{display:none;position:absolute;left:16px;bottom:55px;padding:7px 10px;border:1px solid #65dfff88;border-radius:8px;background:#061424dd;color:#9af3ff;font-size:11px;font-weight:900}
-#agentToggle{border-color:#9cffbd88;background:linear-gradient(110deg,#124d43,#176c62)}
-#mobile .touch{min-width:clamp(42px,8vw,58px);height:clamp(42px,8vw,58px);font-size:clamp(9px,1.8vw,11px)}
-#top .pill{font-size:clamp(9px,1.3vw,13px);padding:clamp(5px,1vw,8px)}
-#minimap{width:clamp(88px,18vw,170px);height:auto;aspect-ratio:1}
-#bottom{font-size:clamp(10px,1.4vw,13px);left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
-#hint{max-width:90vw;white-space:normal;text-align:center;font-size:clamp(9px,1.2vw,12px)}
-html,body{max-width:100vw;overflow:hidden;overscroll-behavior:none}
-@media(orientation:portrait) and (pointer:coarse){body.game-running #orientationNotice{display:flex}body.game-running #hud,body.game-running #fullscreenBtn{visibility:hidden}}
-@media(max-height:430px) and (orientation:landscape){#top{top:5px;left:7px;right:7px}#minimap{top:54px;right:8px}#teamInfo{top:54px;left:8px}#combatFeed{top:170px}#bottom{bottom:5px}#mobile{bottom:5px}#hint{top:43px}#roundInfo{top:5px}}
-@media(max-width:560px){.panel{padding:16px}.menuActions{grid-template-columns:1fr 1fr}.menuActions button{font-size:10px;padding:10px 7px}.heroTitle{font-size:36px}}
+/* V7 responsive + landscape */
+html,body{position:fixed;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none}
+#rotateHint{display:none;position:fixed;inset:0;z-index:20;background:#050914f2;color:#d9faff;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px;font-weight:900;font-size:15px}
+#rotateHint .phone{width:54px;height:88px;border:3px solid #6deaff;border-radius:12px;animation:rot 1.6s ease-in-out infinite}
+@keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rotateHint.need{display:flex}}
+@media (max-width:760px) and (pointer:coarse){#overlay{padding:6px}#mainPanel{max-height:98vh}}
+#hud,#overlay{max-width:100vw}
 </style></head>
 <body>
-<div id="orientationNotice"><div><span class="rotateIcon">📱</span>ПОВЕРНИТЕ УСТРОЙСТВО<br>В ГОРИЗОНТАЛЬНЫЙ РЕЖИМ<br><small style="display:block;margin-top:12px;color:#91b7ce">Игра рассчитана на альбомную ориентацию</small><button id="orientationRetry" style="margin-top:18px">ПРОДОЛЖИТЬ</button></div></div><button id="fullscreenBtn">⛶ ПОЛНЫЙ ЭКРАН</button><div id="hud">
+<div id="rotateHint"><div class="phone"></div><div>Поверни телефон горизонтально<br><span style="font-weight:600;color:#9fb8cc;font-size:12px">Игра работает в ландшафтном режиме</span></div></div>
+<div id="hud">
  <div id="top"><div class="pill">NEON STRIKE <span style="color:#67e5ff">3D / V6</span></div><div class="pill">СЧЁТ <span id="score">0</span> · УБИЙСТВА <span id="kills">0</span></div><div class="pill">ПАТРОНЫ <span id="ammo">30</span>/<span id="mag">30</span></div><div class="pill">ОНЛАЙН <span id="online">1</span></div></div>
- <div id="hint">WASD — движение · МЫШЬ — обзор · ЛКМ — огонь · ПКМ — прицел · SHIFT — бег · R — перезарядка · 1–4 — оружие</div><div id="cross"></div><div id="hitmarker">×</div><canvas id="minimap" width="340" height="340"></canvas><div id="combatFeed"></div><div id="teamInfo">BLUE 0/5 · RED 0/5</div><div id="damageFlash"></div><div id="roundInfo">ROUND 01 · TACTICAL TRAINING</div><div id="toast"></div><div id="agentBadge">AI TEAMMATE: READY</div>
+ <div id="hint">WASD — движение · МЫШЬ — обзор · ЛКМ — огонь · ПКМ — прицел · SHIFT — бег · R — перезарядка · 1–4 — оружие</div><div id="cross"></div><div id="hitmarker">×</div><canvas id="minimap" width="340" height="340"></canvas><div id="combatFeed"></div><div id="teamInfo">BLUE 0/5 · RED 0/5</div><div id="damageFlash"></div><div id="roundInfo">ROUND 01 · TACTICAL TRAINING</div><div id="toast"></div>
  <div id="bottom"><div><div style="font-size:12px;margin-bottom:5px">ЗДОРОВЬЕ <span id="hptext">100</span> · БРОНЯ <span id="armorText">100</span></div><div id="healthWrap"><div id="health"></div></div></div><div><div id="weaponLabel">AK-47 · ASSAULT RIFLE</div><div class="pill" id="mapLabel">DUST II</div><div class="pill">ГРАНАТЫ <b id="grenadeText">2</b> · <span id="roundText">РАУНД 1</span></div></div></div>
  <div id="mobile"><div id="stick"><div id="nub"></div></div><div style="display:flex;gap:7px"><div class="touch" id="grenadeTouch">GREN</div><div class="touch" id="reloadTouch">RELOAD</div><div class="touch" id="fireTouch">FIRE</div><div class="touch" id="jumpTouch">JUMP</div></div></div>
 </div>
@@ -129,13 +122,13 @@ html,body{max-width:100vw;overflow:hidden;overscroll-behavior:none}
    <div class="heroStats"><div class="heroStat"><strong>5v5</strong><small>TEAM BATTLE</small></div><div class="heroStat"><strong>HD</strong><small>TACTICAL WORLD</small></div><div class="heroStat"><strong>2</strong><small>MAPS</small></div></div>
   </section>
   <section class="menuControls">
-   <div class="menuSection"><h2>01 / НАЧАТЬ ИГРУ</h2><div class="menuActions"><button id="play">▶ &nbsp; ИГРАТЬ С БОТАМИ</button><button id="onlineBtn">⚡ ОНЛАЙН МАТЧ</button><button class="secondary" id="shopBtn">▣ &nbsp; АРСЕНАЛ И СКИНЫ</button><button id="agentToggle" class="secondary">🤖 AI НАПАРНИК: ВКЛ</button></div></div>
+   <div class="menuSection"><h2>01 / НАЧАТЬ ИГРУ</h2><div class="menuActions"><button id="play">▶ &nbsp; ИГРАТЬ С БОТАМИ</button><button id="onlineBtn">⚡ ОНЛАЙН МАТЧ</button><button class="secondary" id="shopBtn">▣ &nbsp; АРСЕНАЛ И СКИНЫ</button></div></div>
    <div class="menuSection"><h2>02 / ПРОФИЛЬ ИГРОКА</h2><div class="row"><input id="nickname" maxlength="20" placeholder="Твой никнейм"><div class="pill" style="display:flex;align-items:center;min-width:125px">ID: <b id="myFriendId" style="margin-left:6px;color:#8ff">...</b></div></div><div class="row"><input id="friendQuery" maxlength="30" placeholder="Никнейм или ID друга"><button id="friendSearch" class="secondary">НАЙТИ</button></div><div id="friendResults" class="sub" aria-live="polite">Поиск игроков по никнейму или ID. Игрок должен быть онлайн.</div></div>
    <div class="menuSection"><h2>03 / ВЫБОР ОПЕРАЦИИ</h2><div class="row"><button class="secondary mapBtn" data-map="dust">DUST II</button><button class="secondary mapBtn" data-map="mirage">MIRAGE</button></div><div class="sub">Выбери карту перед запуском матча.</div></div>
    <div class="menuSection"><h2>04 / БЫСТРЫЙ ВЫБОР ОРУЖИЯ</h2><div class="weaponGrid" id="weaponChoices"></div></div>
   </section>
  </div>
- <div class="menuFooter"><span>AI AGENT: 1 СОЮЗНИК ПРОТИВ БОТОВ · MCP HTTP TOOLS</span><span>PC: WASD + MOUSE · FIRE: LMB · AIM: RMB</span><span>MOBILE: TOUCH CONTROLS · ONLINE: INTERNET REQUIRED</span></div>
+ <div class="menuFooter"><span>PC: WASD + MOUSE · FIRE: LMB · AIM: RMB</span><span>MOBILE: TOUCH CONTROLS · ONLINE: INTERNET REQUIRED</span></div>
 </div>
 <div class="panel" id="shop"><h1>ОРУЖЕЙНЫЙ МАГАЗИН</h1><p>Выбери оружие и внешний вид. Покупки в этой демоверсии сохраняются только до перезагрузки.</p><div id="shopItems" class="weaponGrid"></div><div class="row"><button id="shopBack" class="secondary">НАЗАД</button></div></div>
 </div>
@@ -143,19 +136,13 @@ html,body{max-width:100vw;overflow:hidden;overscroll-behavior:none}
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-const isTouchDevice=()=>matchMedia('(pointer:coarse)').matches;
-let aiEnabled=true,ally=null,agentShotAt=0,agentMode='follow',jumpVelocity=0,isJumping=false;
-function resizeGame(){if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,isTouchDevice()?1.35:1.6));}}
-async function enterLandscape(){if(!isTouchDevice())return;try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(e){}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){toast('Если экран не повернулся — поверните устройство вручную');}setTimeout(resizeGame,150);}
-async function toggleFullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();if(isTouchDevice()&&screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){toast('Полный экран или автоповорот не поддерживается браузером');}}
-
 const defs={
  'AK-47':{mag:30,rate:115,damage:34,auto:true,desc:'Автомат · сбалансированный'},
  'M4A1':{mag:30,rate:95,damage:27,auto:true,desc:'Автомат · высокая скорострельность'},
  'AWP':{mag:5,rate:850,damage:100,auto:false,desc:'Снайперская винтовка · мощный выстрел'},
  'Desert Eagle':{mag:7,rate:420,damage:72,auto:false,desc:'Пистолет · высокий урон'}
 };
-let scene,camera,renderer,clock,gun,gunParts=[],muzzle,targets=[],keys={},running=false,score=0,kills=0,hp=100,ammo=30,weapon='AK-47',map='dust',skin='standard',reloading=false,lastShot=0,yaw=0,pitch=0,moveX=0,moveY=0,touchLook=null,online=false,socket=null,remote={},remoteMeshes={},audioCtx,master,shotHeld=false,tab=false; let recoil=0,aiming=false,footstepClock=0,armor=100,grenades=2,roundNo=1,team='BLUE';
+let scene,camera,renderer,clock,gun,gunParts=[],muzzle,targets=[],keys={},running=false,score=0,kills=0,hp=100,ammo=30,weapon='AK-47',map='dust',skin='standard',reloading=false,lastShot=0,yaw=0,pitch=0,moveX=0,moveY=0,touchLook=null,online=false,socket=null,remote={},remoteMeshes={},audioCtx,master,shotHeld=false,tab=false; let recoil=0,aiming=false,footstepClock=0;let grenades=2,armor=100,roundNo=1,team='BLUE';
 const identityKey='neonStrikeIdentityV1';let identity;try{identity=JSON.parse(localStorage.getItem(identityKey)||'null')}catch{};if(!identity||!identity.id){identity={id:'NS-'+Math.random().toString(36).slice(2,8).toUpperCase(),name:'Player'};localStorage.setItem(identityKey,JSON.stringify(identity))}$( 'nickname').value=identity.name||'Player';$('myFriendId').textContent=identity.id;
 const mats={metal:new THREE.MeshStandardMaterial({color:0x273440,metalness:.85,roughness:.27}),dark:new THREE.MeshStandardMaterial({color:0x111a22,metalness:.55,roughness:.42}),wood:new THREE.MeshStandardMaterial({color:0x60452e,roughness:.8}),accent:new THREE.MeshStandardMaterial({color:0x55cfff,emissive:0x07394a,emissiveIntensity:1.3}),enemy:new THREE.MeshStandardMaterial({color:0x9b3440,roughness:.75}),skinGold:new THREE.MeshStandardMaterial({color:0xc39a42,metalness:.8,roughness:.22}),skinRed:new THREE.MeshStandardMaterial({color:0x8c2635,metalness:.55,roughness:.3})};
 function sound(freq=120,dur=.1,type='sawtooth',vol=.12,slide=-60){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),audioCtx.currentTime+dur);g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(master);o.start();o.stop(audioCtx.currentTime+dur)}
@@ -224,7 +211,7 @@ function makeArena(){
 }
 function init(){
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,260);camera.position.set(0,1.7,62);
- renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,isTouchDevice()?1.35:1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+ renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
  makeArena();scene.add(camera);buildWeapon();clock=new THREE.Clock();spawnBots();animate();
 }
 function spawnBots(){
@@ -243,30 +230,6 @@ function spawnBots(){
   targets.push({group:g,hp:100,speed:1.35+Math.random()*.6,cool:Math.random(),head,torso,phase:Math.random()*6,armL,armR,legL,legR});
  }
 }
-function makeAlly(){
- if(ally?.group?.parent)scene.remove(ally.group);
- const g=new THREE.Group(),uniform=new THREE.MeshStandardMaterial({color:0x168cba,roughness:.8}),gear=new THREE.MeshStandardMaterial({color:0x172b38,metalness:.25,roughness:.65}),visor=new THREE.MeshStandardMaterial({color:0x75edff,emissive:0x0b6278,emissiveIntensity:1.2});
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.62,5,10),uniform);body.position.y=1.05;g.add(body);
- const vest=new THREE.Mesh(new THREE.BoxGeometry(.62,.48,.32),gear);vest.position.set(0,1.08,-.03);g.add(vest);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.21,14,10),gear);head.position.y=1.62;g.add(head);
- const eye=new THREE.Mesh(new THREE.BoxGeometry(.3,.07,.08),visor);eye.position.set(0,1.66,-.19);g.add(eye);
- const armGeo=new THREE.CapsuleGeometry(.11,.46,4,8);for(const x of [-.42,.42]){const a=new THREE.Mesh(armGeo,uniform);a.position.set(x,1.02,-.05);a.rotation.z=x*.35;g.add(a)}
- const legGeo=new THREE.CapsuleGeometry(.13,.48,4,8);for(const x of [-.17,.17]){const l=new THREE.Mesh(legGeo,gear);l.position.set(x,.38,0);g.add(l)}
- const rifle=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.72),gear);rifle.position.set(.28,.92,-.34);g.add(rifle);
- g.position.copy(camera.position);g.position.y=0;scene.add(g);ally={group:g,hp:100,shots:0};updateAgentBadge();
-}
-function updateAgentBadge(){const b=$('agentBadge');if(b){b.style.display=running?'block':'none';b.textContent=aiEnabled?'🤖 AI СОЮЗНИК: '+(ally?'В БОЮ':'ГОТОВ')+' · '+agentMode.toUpperCase():'🤖 AI СОЮЗНИК: ВЫКЛ';}}
-function updateAlly(dt){
- if(!aiEnabled||!ally||!running)return;
- const g=ally.group,desired=camera.position.clone().add(new THREE.Vector3(Math.sin(yaw)*(agentMode==='defend'?3.4:2.1),0,Math.cos(yaw)*(agentMode==='defend'?3.4:2.1)));desired.y=0;
- const delta=desired.sub(g.position),distance=delta.length();
- if(distance>1.3){delta.normalize();g.position.addScaledVector(delta,Math.min(distance-1.1,5.2*dt));}
- g.rotation.y=Math.atan2(camera.position.x-g.position.x,camera.position.z-g.position.z);
- let target=null,best=agentMode==='defend'?20:42;for(const t of targets){const d=t.group.position.distanceTo(g.position);if(d<best){best=d;target=t}}if(target&&agentMode==='attack'&&best>8){const advance=target.group.position.clone().sub(g.position).setY(0).normalize();g.position.addScaledVector(advance,2.4*dt);}
- if(target&&performance.now()-agentShotAt>720){agentShotAt=performance.now();target.hp-=18;ally.shots++;combatMessage('AI SUPPORT: HIT');if(target.hp<=0){scene.remove(target.group);targets=targets.filter(t=>t!==target);score+=75;kills++;combatMessage('AI TEAMMATE ELIMINATION +75');updateHUD();if(!targets.length)setTimeout(nextRound,900)}}
-}
-function setAgentMode(mode){if(['follow','defend','attack'].includes(mode)){agentMode=mode;updateAgentBadge();}}
-function jump(){if(!running||isJumping)return;isJumping=true;jumpVelocity=5.8;}
 function combatMessage(msg){const el=$('combatFeed');if(!el)return;const line=document.createElement('div');line.textContent=msg;el.prepend(line);while(el.children.length>4)el.lastChild.remove();setTimeout(()=>line.remove(),2600)}
 function drawMinimap(){
  const c=$('minimap');if(!c||!running)return;const x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);x.fillStyle='#182a32';x.fillRect(0,0,w,h);
@@ -276,7 +239,7 @@ function drawMinimap(){
  for(const t of targets){let tx=(t.group.position.x+82)/164*w,tz=(t.group.position.z+78)/156*h;x.fillStyle='#ff5555';x.beginPath();x.arc(tx,tz,5,0,Math.PI*2);x.fill()}
  x.fillStyle='#4cf6ff';x.beginPath();x.arc(px,pz,7,0,Math.PI*2);x.fill();x.strokeStyle='#4cf6ff';x.lineWidth=3;x.beginPath();x.moveTo(px,pz);x.lineTo(px-Math.sin(yaw)*18,pz-Math.cos(yaw)*18);x.stroke();
 }
-function updateHUD(){updateAgentBadge();$('score').textContent=score;$('kills').textContent=kills;$('ammo').textContent=ammo;$('mag').textContent=defs[weapon].mag;$('hptext').textContent=hp;$('health').style.width=hp+'%';if($('armorText'))$('armorText').textContent=armor;if($('grenadeText'))$('grenadeText').textContent=grenades;if($('roundText'))$('roundText').textContent='РАУНД '+roundNo;$('weaponLabel').textContent=weapon.toUpperCase()+' · '+(weapon==='AWP'?'SNIPER':weapon==='Desert Eagle'?'PISTOL':'ASSAULT RIFLE');$('mapLabel').textContent=map==='dust'?'DUST II':'MIRAGE'}
+function updateHUD(){$('score').textContent=score;$('kills').textContent=kills;$('ammo').textContent=ammo;$('mag').textContent=defs[weapon].mag;$('hptext').textContent=hp;$('health').style.width=hp+'%';if($('armorText'))$('armorText').textContent=armor;if($('grenadeText'))$('grenadeText').textContent=grenades;if($('roundText'))$('roundText').textContent='РАУНД '+roundNo;$('weaponLabel').textContent=weapon.toUpperCase()+' · '+(weapon==='AWP'?'SNIPER':weapon==='Desert Eagle'?'PISTOL':'ASSAULT RIFLE');$('mapLabel').textContent=map==='dust'?'DUST II':'MIRAGE'}
 function selectWeapon(w){weapon=w;ammo=defs[w].mag;reloading=false;buildWeapon();updateHUD();toast(w+' equipped')}
 function shoot(){
  if(!running||reloading||performance.now()-lastShot<defs[weapon].rate)return;lastShot=performance.now();if(ammo<=0){sound(80,.08,'square',.05,-20);toast('НЕТ ПАТРОНОВ — НАЖМИ R');return}
@@ -299,35 +262,13 @@ function throwGrenade(){
 function nextRound(){roundNo++;grenades=Math.min(4,grenades+1);armor=Math.min(100,armor+20);$('roundInfo').textContent='ROUND '+String(roundNo).padStart(2,'0')+' · ENEMIES INCOMING';setTimeout(()=>{spawnBots();updateHUD();combatMessage('ROUND '+roundNo+' START')},1300)}
 function reload(){if(reloading||ammo===defs[weapon].mag)return;reloading=true;toast('ПЕРЕЗАРЯДКА...');let start=performance.now();let tick=()=>{if(!gun||!reloading)return;let t=Math.min(1,(performance.now()-start)/1100);gun.rotation.z=Math.sin(t*Math.PI)*.38;gun.position.y=-Math.sin(t*Math.PI)*.12;if(t<1)requestAnimationFrame(tick);else{gun.rotation.z=0;gun.position.y=0;ammo=defs[weapon].mag;reloading=false;sound(360,.12,'triangle',.08,100);updateHUD();toast('ГОТОВО')}};sound(220,.15,'square',.07,70);tick()}
 function damage(n=10){$('damageFlash').classList.remove('hit');void $('damageFlash').offsetWidth;$('damageFlash').classList.add('hit');let absorbed=Math.min(armor,n*.6);armor=Math.max(0,armor-absorbed);hp=Math.max(0,hp-(n-absorbed));sound(65,.18,'sawtooth',.1,-35);updateHUD();if(hp<=0){running=false;showMenu('РАУНД ОКОНЧЕН','Счёт: '+score+' · Убийства: '+kills)}}
-function showMenu(title='NEON STRIKE 3D',desc='Тактический FPS · браузерный 3D-шутер'){document.body.classList.remove('game-running');$('fullscreenBtn').style.display='none';if(document.pointerLockElement)document.exitPointerLock?.();running=false;$('overlay').style.display='flex';$('hud').style.display='none';$('mainPanel').style.display='block';$('shop').style.display='none';$('mainPanel').querySelector('h1').textContent=title;$('mainPanel').querySelector('p').textContent=desc}
-function ensureSocket(){
- if(!socket){
-  socket=io();
-  socket.on('searchResults',showFriendResults);
-  socket.on('players',list=>{remote=list.filter(p=>p.id!==socket.id);$('online').textContent=list.length;const blue=list.filter(p=>p.team==='BLUE').length,red=list.filter(p=>p.team==='RED').length;$('teamInfo').textContent='BLUE '+blue+'/5 · RED '+red+'/5';const me=list.find(p=>p.id===socket.id);if(me)team=me.team;if(scene&&camera)syncRemote()});
-  socket.on('playerLeft',id=>{if(remoteMeshes[id]){scene.remove(remoteMeshes[id]);delete remoteMeshes[id]}});
-  socket.on('opponentShot',()=>sound(90,.07,'square',.035,-40));
-  socket.on('friendRequest',r=>toast('ЗАПРОС В ДРУЗЬЯ: '+r.name+' ('+r.friendId+')'));
-  socket.on('friendRequestStatus',r=>toast(r.message||'Запрос отправлен'));
-  socket.on('agentCommand',cmd=>{if(cmd?.mode)setAgentMode(cmd.mode);if(cmd?.enabled!==undefined){aiEnabled=!!cmd.enabled;if(aiEnabled&&running&&!ally)makeAlly();if(!aiEnabled&&ally?.group?.parent){scene.remove(ally.group);ally=null}updateAgentBadge()}});
-  socket.on('connect',()=>{socket.emit('join',{name:identity.name,friendId:identity.id});toast('ОНЛАЙН ПОДКЛЮЧЁН · ID '+identity.id)});
-  socket.on('connect_error',()=>toast('ОНЛАЙН СЕРВЕР НЕДОСТУПЕН'));
- }
- return socket;
-}
-function startGame(isOnline=false){
- if(!scene)init();
- if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.7;master.connect(audioCtx.destination)}
- audioCtx.resume();score=0;kills=0;hp=100;armor=100;grenades=2;roundNo=1;ammo=defs[weapon].mag;$('combatFeed').innerHTML='';
- targets.forEach(t=>scene.remove(t.group));spawnBots();if(ally?.group?.parent)scene.remove(ally.group);ally=null;if(aiEnabled)makeAlly();updateHUD();online=isOnline;
- if(online){ensureSocket();if(socket.connected)socket.emit('join',{name:identity.name,friendId:identity.id});}
- $('overlay').style.display='none';$('hud').style.display='block';document.body.classList.add('game-running');$('fullscreenBtn').style.display='block';running=true;
- if(isTouchDevice())enterLandscape();else renderer.domElement.requestPointerLock?.();updateAgentBadge();
- toast(isOnline?'ПОДКЛЮЧЕНИЕ К ОНЛАЙН...':'БОТЫ АКТИВНЫ · AI СОЮЗНИК В КОМАНДЕ');
-}
+function showMenu(title='NEON STRIKE 3D',desc='Тактический FPS · браузерный 3D-шутер'){$('overlay').style.display='flex';$('hud').style.display='none';$('mainPanel').style.display='block';$('shop').style.display='none';$('mainPanel').querySelector('h1').textContent=title;$('mainPanel').querySelector('p').textContent=desc}
+function startGame(isOnline=false){if(!scene)init();if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.7;master.connect(audioCtx.destination)}audioCtx.resume();score=0;kills=0;hp=100;armor=100;grenades=2;roundNo=1;ammo=defs[weapon].mag;$('combatFeed').innerHTML='';$('roundInfo').textContent='ROUND 01 · TACTICAL TRAINING';targets.forEach(t=>scene.remove(t.group));spawnBots();updateHUD();online=isOnline;
+ if(online){if(!socket){socket=io();socket.on('searchResults',showFriendResults);socket.on('connect',()=>{socket.emit('join',{name:identity.name,friendId:identity.id});toast('ОНЛАЙН ПОДКЛЮЧЁН · ID '+identity.id)});socket.on('players',list=>{remote=list.filter(p=>p.id!==socket.id);$('online').textContent=list.length;const blue=list.filter(p=>p.team==='BLUE').length,red=list.filter(p=>p.team==='RED').length;$('teamInfo').textContent='BLUE '+blue+'/5 · RED '+red+'/5';const me=list.find(p=>p.id===socket.id);if(me)team=me.team;syncRemote()});socket.on('playerLeft',id=>{if(remoteMeshes[id]){scene.remove(remoteMeshes[id]);delete remoteMeshes[id]}});socket.on('opponentShot',()=>{sound(90,.07,'square',.035,-40)});socket.on('friendRequest',r=>toast('ЗАПРОС В ДРУЗЬЯ: '+r.name+' ('+r.friendId+')'));socket.on('friendRequestStatus',r=>toast(r.message||'Запрос отправлен'));}else if(socket.connected){socket.emit('join',{name:identity.name,friendId:identity.id});}}
+ $('overlay').style.display='none';$('hud').style.display='block';running=true;if(matchMedia('(pointer:coarse)').matches)lockLandscape();fitViewport();try{renderer.domElement.requestPointerLock?.()?.catch?.(()=>{})}catch{}toast(isOnline?'ПОИСК ИГРОКОВ...':'БОТЫ АКТИВНЫ')}
 function syncRemote(){for(let p of remote){if(!remoteMeshes[p.id]){let g=new THREE.Group();let body=new THREE.Mesh(new THREE.CapsuleGeometry(.35,.8,4,8),new THREE.MeshStandardMaterial({color:p.team==='BLUE'?0x267ac4:0xb83c35}));body.position.y=1;g.add(body);scene.add(g);remoteMeshes[p.id]=g}remoteMeshes[p.id].position.set(p.x,0,p.z);remoteMeshes[p.id].rotation.y=p.yaw}}
 function animate(){requestAnimationFrame(animate);if(!renderer)return;let dt=Math.min(clock.getDelta(),.04);
- if(running){if(isJumping){camera.position.y+=jumpVelocity*dt;jumpVelocity-=15*dt;if(camera.position.y<=1.7){camera.position.y=1.7;isJumping=false;jumpVelocity=0}}updateAlly(dt);let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),dir=new THREE.Vector3();dir.addScaledVector(f,(keys.KeyW?1:0)-(keys.KeyS?1:0)-moveY);dir.addScaledVector(r,(keys.KeyD?1:0)-(keys.KeyA?1:0)+moveX);if(dir.length())dir.normalize();camera.position.addScaledVector(dir,(keys.ShiftLeft?9.5:6.2)*dt);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-78,78);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-74,74);camera.rotation.set(pitch-recoil*.0007,yaw,0,'YXZ');recoil=Math.max(0,recoil-dt*18);camera.fov=THREE.MathUtils.lerp(camera.fov,aiming?(weapon==='AWP'?28:48):76,Math.min(1,dt*12));camera.updateProjectionMatrix();
+ if(running){let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),dir=new THREE.Vector3();dir.addScaledVector(f,(keys.KeyW?1:0)-(keys.KeyS?1:0)-moveY);dir.addScaledVector(r,(keys.KeyD?1:0)-(keys.KeyA?1:0)+moveX);if(dir.length())dir.normalize();camera.position.addScaledVector(dir,(keys.ShiftLeft?9.5:6.2)*dt);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-78,78);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-74,74);camera.rotation.set(pitch-recoil*.0007,yaw,0,'YXZ');recoil=Math.max(0,recoil-dt*18);camera.fov=THREE.MathUtils.lerp(camera.fov,aiming?(weapon==='AWP'?28:48):76,Math.min(1,dt*12));camera.updateProjectionMatrix();
  for(let t of [...targets]){let to=camera.position.clone().sub(t.group.position);to.y=0;let d=to.length();if(d>1.7)t.group.position.addScaledVector(to.normalize(),t.speed*dt);t.group.rotation.y=Math.atan2(camera.position.x-t.group.position.x,camera.position.z-t.group.position.z);t.phase+=dt*(d>1.7?8:2);let swing=Math.sin(t.phase)*.42;t.legL.rotation.x=swing;t.legR.rotation.x=-swing;t.armL.rotation.x=-swing*.45;t.armR.rotation.x=swing*.45;t.cool-=dt;if(d<17&&t.cool<=0){t.cool=1.05+Math.random()*.7;if(Math.random()<.32)damage(5)}}drawMinimap();
  if(online&&socket?.connected){socket.emit('move',{x:camera.position.x,z:camera.position.z,yaw})}
  }
@@ -341,21 +282,19 @@ function fillMenus(){
 fillMenus();
 $('nickname').addEventListener('change',()=>{identity.name=$('nickname').value.trim().slice(0,20)||'Player';$('nickname').value=identity.name;localStorage.setItem(identityKey,JSON.stringify(identity))});$('friendSearch').onclick=()=>{let q=$('friendQuery').value.trim();if(!q){$('friendResults').textContent='Введи никнейм или ID.';return}if(!socket||!socket.connected){socket=io();socket.on('searchResults',showFriendResults);socket.on('friendRequest',r=>toast('ЗАПРОС В ДРУЗЬЯ: '+r.name+' ('+r.friendId+')'));socket.on('friendRequestStatus',r=>toast(r.message||'Запрос отправлен'));socket.on('connect',()=>{socket.emit('join',{name:identity.name,friendId:identity.id});socket.emit('searchPlayers',q)});}else socket.emit('searchPlayers',q)};
 function showFriendResults(list){let box=$('friendResults');box.innerHTML='';if(!list.length){box.textContent='Игроки не найдены. Проверь ник или ID; игрок должен быть онлайн.';return}list.forEach(p=>{let row=document.createElement('div');row.className='row';row.style.alignItems='center';let info=document.createElement('span');info.textContent=p.name+' · '+p.friendId+' · онлайн';let btn=document.createElement('button');btn.className='secondary';btn.textContent='ДОБАВИТЬ';btn.onclick=()=>socket?.emit('friendRequest',{to:p.friendId});row.append(info,btn);box.appendChild(row)})}
-$('play').onclick=()=>startGame(false);$('onlineBtn').onclick=()=>startGame(true);
-$('agentToggle').onclick=()=>{aiEnabled=!aiEnabled;if(aiEnabled&&running&&!ally)makeAlly();if(!aiEnabled&&ally?.group?.parent){scene.remove(ally.group);ally=null}$('agentToggle').textContent='🤖 AI НАПАРНИК: '+(aiEnabled?'ВКЛ':'ВЫКЛ');updateAgentBadge();toast(aiEnabled?'AI НАПАРНИК АКТИВИРОВАН':'AI НАПАРНИК ОТКЛЮЧЁН')};
-$('fullscreenBtn').onclick=toggleFullscreen;$('orientationRetry').onclick=()=>{enterLandscape()};
-$('jumpTouch').addEventListener('touchstart',e=>{e.preventDefault();jump()},{passive:false});
-$('shopBtn').onclick=()=>{$('mainPanel').style.display='none';$('shop').style.display='block'};$('shopBack').onclick=()=>{$('shop').style.display='none';$('mainPanel').style.display='block'};
+const safeStart=(online)=>{try{startGame(online)}catch(err){console.error(err);toast('ОШИБКА ЗАПУСКА: '+(err&&err.message||err))}};
+$('play').onclick=()=>safeStart(false);$('onlineBtn').onclick=()=>safeStart(true);$('shopBtn').onclick=()=>{$('mainPanel').style.display='none';$('shop').style.display='block'};$('shopBack').onclick=()=>{$('shop').style.display='none';$('mainPanel').style.display='block'};
 document.querySelectorAll('.mapBtn').forEach(b=>b.onclick=()=>{map=b.dataset.map;if(scene){scene.traverse(o=>{if(o.isMesh&&o!==gun)o.geometry?.dispose()});scene.clear();makeArena();scene.add(camera);buildWeapon();}toast('Карта: '+(map==='dust'?'Dust II':'Mirage'))});
-document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyR')reload();if(e.code==='KeyG')throwGrenade();if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='Digit1')selectWeapon('AK-47');if(e.code==='Digit2')selectWeapon('M4A1');if(e.code==='Digit3')selectWeapon('AWP');if(e.code==='Digit4')selectWeapon('Desert Eagle');if(e.code==='Tab'){e.preventDefault();tab=true;toast('СЧЁТ: '+score+' · УБИЙСТВА: '+kills)}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyR')reload();if(e.code==='KeyG')throwGrenade();if(e.code==='Digit1')selectWeapon('AK-47');if(e.code==='Digit2')selectWeapon('M4A1');if(e.code==='Digit3')selectWeapon('AWP');if(e.code==='Digit4')selectWeapon('Desert Eagle');if(e.code==='Tab'){e.preventDefault();tab=true;toast('СЧЁТ: '+score+' · УБИЙСТВА: '+kills)}});
 document.addEventListener('keyup',e=>keys[e.code]=false);document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer?.domElement&&running){yaw-=e.movementX*.0022;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0022,-1.25,1.25)}});
 document.addEventListener('mousedown',e=>{if(e.button===0&&running)shoot();if(e.button===2&&running)aiming=true});document.addEventListener('mouseup',e=>{if(e.button===2)aiming=false});document.addEventListener('contextmenu',e=>e.preventDefault());
 $('fireTouch').addEventListener('touchstart',e=>{e.preventDefault();shoot()},{passive:false});$('grenadeTouch').addEventListener('touchstart',e=>{e.preventDefault();throwGrenade()},{passive:false});$('reloadTouch').addEventListener('touchstart',e=>{e.preventDefault();reload()},{passive:false});
 const stick=$('stick'),nub=$('nub');stick.addEventListener('touchmove',e=>{e.preventDefault();let r=stick.getBoundingClientRect(),t=e.touches[0],dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),k=Math.min(1,48/Math.max(1,len));moveX=dx/48*k;moveY=-dy/48*k;nub.style.transform=`translate(${dx*k}px,${dy*k}px)`},{passive:false});stick.addEventListener('touchend',()=>{moveX=moveY=0;nub.style.transform=''});
 rendererTouchSetup();
 function rendererTouchSetup(){let el=document.body;el.addEventListener('touchstart',e=>{let t=e.changedTouches[0];if(t.clientX>innerWidth*.42&&t.clientY<innerHeight-130)touchLook={x:t.clientX,y:t.clientY}},{passive:true});el.addEventListener('touchmove',e=>{if(touchLook){let t=[...e.touches].find(v=>v.clientX>innerWidth*.42);if(t){yaw-=(t.clientX-touchLook.x)*.006;pitch=THREE.MathUtils.clamp(pitch-(t.clientY-touchLook.y)*.006,-1.2,1.2);touchLook={x:t.clientX,y:t.clientY}}}},{passive:true});el.addEventListener('touchend',()=>touchLook=null)}
-addEventListener('resize',resizeGame);addEventListener('orientationchange',()=>setTimeout(resizeGame,250));
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement&&isTouchDevice()&&screen.orientation?.lock)screen.orientation.lock('landscape').catch(()=>{});resizeGame()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};moveX=moveY=0}});
-
+function fitViewport(){if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight)}
+ const portraitTouch=matchMedia('(orientation:portrait)').matches&&matchMedia('(pointer:coarse)').matches;$('rotateHint').classList.toggle('need',!!(running&&portraitTouch))}
+async function lockLandscape(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}catch(e){/* iOS/desktop: no programmatic rotate, hint covers it */}}
+addEventListener('resize',fitViewport);addEventListener('orientationchange',fitViewport);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running)fitViewport()});
 </script></body></html>

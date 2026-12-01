@@ -50,10 +50,8 @@ This update is a lightweight online friend-finder prototype. Search only returns
 - Online remains a prototype: team assignment and player movement sync work, but authoritative PvP hit registration, matchmaking, persistent parties and account database are not implemented.
 - Controls: G grenade, R reload, WASD, mouse, left click, right click aim, Shift sprint.
 
-
-## V6.1 repair / mobile / AI agent
-- Repaired online socket lifecycle and friend-search connection handling.
-- Added touch jump, fullscreen request, landscape orientation lock with portrait fallback prompt.
-- Added responsive HUD and viewport scaling for phones/tablets/desktops.
-- Added one AI teammate that follows the player and fights bots; can be toggled in the menu.
-- Added MCP-compatible JSON-RPC endpoint at POST /mcp. See MCP_GAME_AGENT.md.
+## V7 fixes
+- Fixed the broken «Играть» / «Онлайн» buttons: `grenades`, `armor`, `roundNo`, `team` were used without declaration, which threw ReferenceError in module scope and aborted game start.
+- Start errors now show a toast instead of failing silently.
+- Responsive viewport: resize/orientation changes re-fit the camera, renderer and pixel ratio; no page scroll (`position:fixed`).
+- Phones: requests fullscreen and landscape lock on start (where the browser allows it); otherwise shows a "rotate your phone" overlay in portrait.
