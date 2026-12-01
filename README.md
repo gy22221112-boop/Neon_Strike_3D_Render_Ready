@@ -55,3 +55,22 @@ This update is a lightweight online friend-finder prototype. Search only returns
 - Start errors now show a toast instead of failing silently.
 - Responsive viewport: resize/orientation changes re-fit the camera, renderer and pixel ratio; no page scroll (`position:fixed`).
 - Phones: requests fullscreen and landscape lock on start (where the browser allows it); otherwise shows a "rotate your phone" overlay in portrait.
+
+## V8 FBX weapons
+- Nine FBX weapons from the attachments are bundled in `public/models/` and loaded with three.js `FBXLoader` (`public/js/weapons.js`).
+- Weapon list and stats: AK-47, M4A1 (M16 model), G36C, SCAR-H, Steyr AUG, MP5, P90, Vector SMG, Desert Eagle, plus the procedural AWP.
+- Keys 1–0 select weapons 1–10. Models are auto-oriented, scaled and placed in first-person view.
+- If a model fails to load, the game falls back to the procedural weapon.
+- Size note: the Steyr AUG model is ~7 MB with ~850k vertices and is the heaviest asset on mobile; consider decimating it before shipping.
+- Fixed a second start bug: offline «Играть» read `socket.connected` while `socket` was `null`, so the game never started.
+
+## V9 changes
+- Static collision: walls, crates and containers are colliders; player and bots cannot walk through them.
+- Line of sight: bullets stop at walls, and bots only shoot when they can see the player.
+- Muzzle flash (visible cone + light) and bullet tracers on every shot.
+- Bot drops: 65% chance of a health, armor, ammo or grenade pickup on kill (walk over to collect).
+- Crosshair is now a ring with a centre dot; the ring widens with recoil.
+- In-game menu: «☰ МЕНЮ» button (touch) and Esc (desktop) pause the match; «ПРОДОЛЖИТЬ» resumes it.
+- Friends section: incoming requests (accept / decline), friends list with online status, requests to players who are offline are stored on the server until they join (in memory, lost on restart).
+- Fixed: round-over/pause screen crashed on a missing `h1`; offline match start used `socket` before it existed.
+- Single socket connection for the whole app (presence, friends, online match).
